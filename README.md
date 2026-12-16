@@ -1,6 +1,6 @@
 # Anubhav Tyagi — Portfolio
 
-Static developer portfolio for **Anubhav Tyagi** (Senior WordPress Developer), hosted via GitHub Pages at [anubhavtyagi.github.io](https://anubhavtyagi.github.io/).
+Static developer portfolio for **Anubhav Tyagi** (Senior WordPress Developer), hosted via GitHub Pages at [anubhavtyagiwp.github.io/anubhavtyagi.github.io](https://anubhavtyagiwp.github.io/anubhavtyagi.github.io/).
 
 ## Files
 
