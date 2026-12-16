@@ -56,11 +56,10 @@
 
       try {
         await navigator.clipboard.writeText(value);
-        btn.textContent = 'Copied';
+        btn.textContent = 'Copied!';
         btn.classList.add('is-copied');
         window.setTimeout(resetLabel, 1800);
       } catch {
-        // Fallback when clipboard permissions are unavailable
         const temp = document.createElement('textarea');
         temp.value = value;
         temp.setAttribute('readonly', '');
@@ -70,14 +69,14 @@
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
-        btn.textContent = 'Copied';
+        btn.textContent = 'Copied!';
         btn.classList.add('is-copied');
         window.setTimeout(resetLabel, 1800);
       }
     });
   });
 
-  // Scroll reveal animations
+  // Scroll reveal animations (generous threshold + immediate visibility check)
   const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(
@@ -89,7 +88,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px 40px 0px' }
     );
 
     revealItems.forEach((el) => revealObserver.observe(el));
@@ -110,7 +109,7 @@
           });
         });
       },
-      { rootMargin: '-35% 0px -55% 0px' }
+      { rootMargin: '-30% 0px -60% 0px' }
     );
 
     sections.forEach((section) => navObserver.observe(section));
