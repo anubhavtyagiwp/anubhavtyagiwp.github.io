@@ -10,12 +10,21 @@
       navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        primaryNav.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+    const closeMenu = () => {
+      primaryNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
+    navLinks.forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+        closeMenu();
+        navToggle.focus();
+      }
     });
+    document.addEventListener('click', event => {
+      if (!primaryNav.contains(event.target) && !navToggle.contains(event.target)) closeMenu();
+    });
+    window.matchMedia('(min-width: 781px)').addEventListener('change', closeMenu);
   }
 
   // Project category filter
